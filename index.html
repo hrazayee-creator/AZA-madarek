@@ -195,14 +195,43 @@ dialog::backdrop{background:#1b2b4380!important;backdrop-filter:blur(5px)!import
 .numpad button{padding:10px 6px;font-size:19px;min-height:46px;border-radius:14px}
 .numpad button[data-num="clear"],.numpad button[data-num="back"]{font-size:14px;color:#c34d5d!important}
 
+
+/* ===== Full-screen PIN login inspired by the supplied reference ===== */
+#ls{position:fixed;inset:0;z-index:100;display:flex;align-items:stretch;justify-content:center;padding:clamp(18px,4vh,42px) 18px max(24px,env(safe-area-inset-bottom));overflow-y:auto;background:radial-gradient(ellipse at 50% 20%,#172453 0,#0a1231 48%,#050b20 100%)!important;color:#f7f8ff!important}
+#ls::before,#ls::after{display:none!important}
+#ls>.grid,#ls>.orb{display:none!important}
+#ls .lk{width:min(440px,100%);min-height:100%;margin:auto;padding:clamp(18px,4vh,38px) 22px 24px;display:flex;flex-direction:column;justify-content:flex-start;gap:12px;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;color:#f7f8ff!important}
+#lkimg{width:116px!important;height:116px!important;object-fit:cover!important;border-radius:50%!important;border:1px solid #ffffff36!important;box-shadow:0 0 0 1px #ffffff18!important;margin:clamp(14px,4vh,40px) auto 18px!important}
+#lt{font-size:27px!important;font-weight:500!important;margin:0!important;color:#fff!important}
+#ln{font-size:17px!important;color:#aab4d1!important;margin:0 0 4px!important;min-height:1.3em}
+.lclock{font-size:35px;font-weight:400;letter-spacing:1px;color:#f4f6ff;margin:8px 0 12px;font-variant-numeric:tabular-nums}
+#pin{position:absolute!important;width:1px!important;height:1px!important;opacity:.01!important;pointer-events:none!important;padding:0!important;border:0!important}
+.pindots{order:7.5;display:flex;justify-content:center;gap:20px;min-height:22px;margin:2px 0 8px}
+.pindots span{width:15px;height:15px;border:1.5px solid #8792b5;border-radius:50%;display:block}
+.pindots span.filled{background:#e8edff;border-color:#e8edff}
+#lgo{order:6;border:0!important;border-radius:50px!important;min-height:62px!important;background:linear-gradient(100deg,#4778f4,#19c4c0)!important;color:white!important;font-size:20px!important;font-weight:800!important;box-shadow:0 12px 35px #287ee84d!important;margin:0 4px 2px}
+#le{order:7;color:#ff9da8!important;min-height:1.1em!important;margin:0!important}
+.lkaccess{order:9!important;display:flex!important;justify-content:center!important;align-items:center!important;gap:0!important;margin-top:8px}
+.lkaccess #lbio{width:64px!important;height:64px!important;border-radius:50%!important;background:transparent!important;border:0!important;color:#42d7c6!important;font-size:32px!important;box-shadow:none!important}
+#lkeys{display:none!important}
+.lkaccess{display:none!important}
+.numpad{order:8!important;display:grid!important;grid-template-columns:repeat(3,minmax(64px,1fr))!important;gap:16px!important;width:min(100%,340px)!important;margin:10px auto 0!important}
+.numpad button{height:clamp(70px,12vw,108px)!important;min-height:70px!important;border-radius:50%!important;border:1px solid #ffffff28!important;background:#ffffff03!important;color:#f6f7ff!important;font-size:30px!important;font-weight:400!important;box-shadow:none!important;padding:0!important}
+.numpad button[data-num="clear"]{display:none!important}.numpad button[data-num="back"]{font-size:17px!important;color:#aeb9dc!important}.numpad #lbio{display:block!important;width:100%!important;height:clamp(70px,12vw,108px)!important;min-height:70px!important;border-radius:50%!important;border:0!important;background:transparent!important;color:#42d7c6!important;font-size:34px!important;box-shadow:none!important;padding:0!important}
+.numpad button:active{background:#ffffff20!important;transform:scale(.96)}
+#em,#rc{order:2!important;background:#ffffff12!important;color:#fff!important}
+#ls .lnks{order:10!important;margin-top:auto!important;padding-top:16px!important}
+#ls .lnk{color:#aab4d1!important}
+@media(max-height:760px){#ls .lk{padding-top:8px}#lkimg{width:82px!important;height:82px!important;margin:4px auto 8px!important}.lclock{font-size:27px;margin:2px}.numpad{gap:7px!important}.numpad button{height:64px!important;min-height:64px!important}}
+
 </style></head><body>
 
 <div id="lc" class="lk" style="position:fixed;inset:0;z-index:110;margin:auto;height:fit-content;display:flex;background:linear-gradient(160deg,#04262b,#0a5c5a 55%,#0e9f8e)" hidden></div>
-<div id="ls"><div class="grid"></div><div id="vlab">نسخه v22</div><div class="orb"></div><div class="lk"><img id="lkimg" src="icon-192.png" alt=""><h2 id="lt"></h2><p class="note" id="ln"></p>
+<div id="ls"><div class="grid"></div><div id="vlab">نسخه v24</div><div class="orb"></div><div class="lk"><img id="lkimg" src="icon-192.png" alt=""><h2 id="lt">شرکت مینادنت</h2><p class="note" id="ln"></p><div id="lclock" class="lclock"></div>
 <input id="em" type="email" dir="ltr" placeholder="ایمیل (برای کد بازیابی)">
 <input id="rc" dir="ltr" placeholder="کد بازیابی" autocomplete="off">
-<input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="رمز عددی">
-<p id="le"></p><button class="pri" id="lgo">ورود</button><div class="lkaccess"><button type="button" id="lkeys" aria-expanded="false">⌨️ صفحه‌کلید اعداد</button><button type="button" id="lbio" class="bio" aria-label="اثر انگشت">👆 اثر انگشت</button></div><div id="numpad" class="numpad" hidden><button type="button" data-num="1">۱</button><button type="button" data-num="2">۲</button><button type="button" data-num="3">۳</button><button type="button" data-num="4">۴</button><button type="button" data-num="5">۵</button><button type="button" data-num="6">۶</button><button type="button" data-num="7">۷</button><button type="button" data-num="8">۸</button><button type="button" data-num="9">۹</button><button type="button" data-num="clear">پاک</button><button type="button" data-num="0">۰</button><button type="button" data-num="back">⌫</button></div>
+<div id="pindots" class="pindots" aria-label="تعداد ارقام رمز"></div><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="رمز عددی">
+<p id="le"></p><button class="pri" id="lgo">ورود</button><div class="lkaccess"><button type="button" id="lkeys" aria-expanded="true" hidden>⌨️ صفحه‌کلید اعداد</button><button type="button" id="lbio" class="bio" aria-label="اثر انگشت">♧</button></div><div id="numpad" class="numpad"><button type="button" data-num="1">۱</button><button type="button" data-num="2">۲</button><button type="button" data-num="3">۳</button><button type="button" data-num="4">۴</button><button type="button" data-num="5">۵</button><button type="button" data-num="6">۶</button><button type="button" data-num="7">۷</button><button type="button" data-num="8">۸</button><button type="button" data-num="9">۹</button><button type="button" data-num="clear">پاک</button><button type="button" data-num="0">۰</button><button type="button" data-num="back">⌫</button></div>
 <div class="lnks"><button class="lnk" id="fg">فراموشی رمز</button><button class="lnk" id="lsend">ارسال کد به ایمیل</button><button class="lnk" id="lbk">بازگشت</button><button class="lnk" id="lrs">بازیابی از فایل پشتیبان</button></div></div></div>
 
 <div id="app" hidden>
@@ -259,7 +288,7 @@ const LICENSE_URL='';
 async function getDid(){let d=await mget('did').catch(()=>null);if(!d){d=crypto.randomUUID();await mput(d,'did')}return d}
 async function checkLicense(code){const did=await getDid(),r=await fetch(LICENSE_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({code:code.trim(),did})});if(!r.ok)throw new Error('ارتباط با سرور برقرار نشد');const j=await r.json();if(!j.ok)throw new Error(j.reason==='used'?'این کد قبلاً روی دستگاه دیگری استفاده شده':'کد فعال‌سازی نامعتبر است');return true}
 const te=new TextEncoder(),td=new TextDecoder(),rnd=n=>crypto.getRandomValues(new Uint8Array(n));
-let lastbk=0,db,M=null,cfg,adm=null,ej=null,bio=null,prof={members:[{id:'me',name:'من'}],cats:[]},items=[],notes=[],cat='',mem='all',tab='home',urls=[],vu=[],edit=null,keep=[],started=0,ned=null;
+let lastbk=0,db,M=null,cfg,adm=null,ej=null,bio=null,prof={members:[{id:'me',name:'من'}],cats:[]},items=[],notes=[],cat='',mem='me',tab='home',urls=[],vu=[],edit=null,keep=[],started=0,ned=null;
 const CATS=()=>({...BASE,...Object.fromEntries(prof.cats.map(c=>[c.id,[c.icon,c.name,[]]]))});
 const mname=id=>(prof.members.find(m=>m.id===id)||prof.members[0]).name;
 const fmt=d=>new Date(d).toLocaleString('fa-IR-u-ca-persian',{dateStyle:'medium',timeStyle:'short'});
@@ -304,10 +333,14 @@ function showCode(code,cb){$('#rcode').textContent=code;
 function lock(mode,oldK,auto){
  const d=$('#ls'),S=(i,v)=>$(i).hidden=!v,err=m=>$('#le').textContent=m;d.hidden=false;$('#app').hidden=true;{const im=$('#lkimg');im.onerror=()=>{im.onerror=null;im.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="22" fill="#0e9f8e"/><rect x="16" y="28" width="64" height="42" rx="7" fill="#fff"/><circle cx="34" cy="43" r="7" fill="#0e786e"/><path d="M22 62a12 10 0 0 1 24 0z" fill="#0e786e"/><rect x="52" y="40" width="20" height="4" rx="2" fill="#96c8c3"/><rect x="52" y="50" width="16" height="4" rx="2" fill="#96c8c3"/></svg>')};im.src=adm||'icon-192.png';im.classList.toggle('pf',!!adm)}
  $('#pin').value=$('#rc').value=$('#em').value='';err('');
- S('#rc',mode==='recover');S('#em',mode==='setup');S('#fg',mode==='unlock');S('#lbk',mode==='recover');S('#lrs',mode==='setup'&&oldK===undefined);$('#lrs').onclick=()=>$('#rfile').click();S('#lsend',mode==='recover'&&ej);S('#lbio',mode==='unlock'&&bio&&window.PublicKeyCredential);
- $('#lt').textContent={setup:'خوش آمدی 👋',unlock:'مدارک من',recover:'بازیابی رمز'}[mode];$('#lgo').textContent={setup:'ساخت رمز',unlock:'ورود',recover:'ثبت رمز جدید'}[mode];
+ S('#rc',mode==='recover');S('#em',mode==='setup');S('#fg',mode==='unlock');S('#lbk',mode==='recover');S('#lrs',mode==='setup'&&oldK===undefined);$('#lrs').onclick=()=>$('#rfile').click();S('#lsend',mode==='recover'&&ej);S('#lbio',mode==='unlock'&&bio&&window.PublicKeyCredential);$('#numpad').hidden=mode!=='unlock';$('#lkeys').hidden=true;if($('#lbio').parentElement!==$('#numpad'))$('#numpad').insertBefore($('#lbio'),$('#numpad').children[9]);
+ $('#lt').textContent=mode==='unlock'?'شرکت مینادنت':(mode==='setup'?'خوش آمدی 👋':'بازیابی رمز');$('#lgo').textContent={setup:'ساخت رمز',unlock:'ورود',recover:'ثبت رمز جدید'}[mode];
  $('#ln').textContent={setup:(oldK!==undefined?'به‌روزرسانی: رمز و ایمیل را وارد کن؛ اطلاعاتت حفظ می‌شود. ':'')+'رمز و ایمیلت را وارد کن؛ کد بازیابی برایت ساخته می‌شود.',unlock:'',recover:`کد بازیابی که به ${cfg?.email||'ایمیلت'} فرستاده شده را وارد کن و رمز تازه بساز.`}[mode];
  $('#pin').placeholder=mode==='recover'?'رمز جدید (حداقل ۴ رقم)':'رمز عددی (حداقل ۴ رقم)';
+ $('#em').hidden=mode!=='setup';$('#rc').hidden=mode!=='recover';
+ const clock=()=>{const n=new Date();$('#lclock').textContent=n.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});};clock();
+ const dots=()=>{$('#pindots').innerHTML=Array.from({length:4},(_,j)=>`<span class="${j<$('#pin').value.length?'filled':''}"></span>`).join('');};dots();
+ $('#pin').oninput=dots;
  $('#fg').onclick=()=>{lock('recover');sendCode()};$('#lbk').onclick=()=>lock('unlock');$('#lsend').onclick=sendCode;
  $('#lbio').onclick=async()=>{try{const out=await bioAssert(bio.id);M=await impM(await decK(await aes(bio.prf?out:bio.bk),bio.wrap));d.hidden=true;start()}catch(e){M=null;err('اثر انگشت تأیید نشد')}};
  $('#pin').onkeydown=e=>{if(e.key==='Enter')$('#lgo').click()};
@@ -382,18 +415,19 @@ $('#v-home').addEventListener('click',e=>{const c=e.target.closest('[data-cal],[
  const a=c.dataset.cal;if(a==='p'){calM--;if(calM<1){calM=12;calY--}}else if(a==='n'){calM++;if(calM>12){calM=1;calY++}}else{const t=todayJ();calY=t[0];calM=t[1]}rCal()});
 $('#v-home').addEventListener('input',e=>{if(e.target.matches('[data-cv]'))calcConv()});
 function rDocs(){const C=CATS(),q=$('#q').value.trim(),mo=prof.members.find(m=>m.id===mem),cnt=id=>items.filter(i=>i.mem===id).length;
- $('#mh').innerHTML=`<h3 style="margin:10px 0 4px">👨‍👩‍👧 اعضای خانواده</h3><div class="mstrip"><button class="mchip${mem==='all'?' on':''}" data-tm="all"><div class="av" style="width:48px;height:48px;font-size:22px;background:linear-gradient(135deg,#0e9f8e,#2477c9)">👨‍👩‍👧</div><b>همه</b><small>${items.length} مدرک</small></button>${prof.members.map(m=>`<button class="mchip${mem===m.id?' on':''}" data-tm="${m.id}">${avH(m,48)}<b>${esc(m.name)}</b><small>${cnt(m.id)} مدرک</small></button>`).join('')}<button class="mchip" data-q="am" style="border-style:dashed"><div class="av" style="background:var(--bd);color:var(--mu);width:48px;height:48px">＋</div><b>عضو جدید</b><small>&nbsp;</small></button></div>${mo?'<button class="pri" data-q="add" style="width:100%;margin-bottom:8px">＋ مدرک جدید برای '+esc(mo.name)+'</button>':''}`;
- $('#sm').innerHTML='<option value="all">👨‍👩‍👧 همهٔ اعضا</option>'+prof.members.map(m=>`<option value="${m.id}">👤 ${esc(m.name)}</option>`).join('');$('#sm').value=mem;
- $('#sc').innerHTML='<option value="">📚 همهٔ مدارک</option>'+Object.entries(C).map(([k,v])=>`<option value="${k}">${v[0]} ${esc(v[1])}</option>`).join('');$('#sc').value=cat;
- const rows=items.filter(i=>(mem==='all'||i.mem===mem)&&(!cat||i.cat===cat)&&(!q||(i.m.title+i.m.fields.map(f=>f.k+f.v).join(' ')).includes(q)));
+ if(!prof.members.some(m=>m.id===mem))mem=prof.members[0]?.id||'me';
+ $('#mh').innerHTML=`<h3 style="margin:10px 0 4px">👤 پروفایل اعضای خانواده</h3><div class="mstrip">${prof.members.map(m=>`<button class="mchip${mem===m.id?' on':''}" data-tm="${m.id}">${avH(m,48)}<b>${esc(m.name)}</b><small>${cnt(m.id)} مدرک</small></button>`).join('')}<button class="mchip" data-q="am" style="border-style:dashed"><div class="av" style="background:var(--bd);color:var(--mu);width:48px;height:48px">＋</div><b>عضو جدید</b><small>&nbsp;</small></button></div>${mo?'<button class="pri" data-q="add" style="width:100%;margin-bottom:8px">＋ مدرک جدید برای '+esc(mo.name)+'</button>':''}`;
+ $('#sm').hidden=true;
+ $('#sc').innerHTML='<option value="">انتخاب دسته‌بندی مدرک</option>'+Object.entries(C).map(([k,v])=>`<option value="${k}">${v[0]} ${esc(v[1])}</option>`).join('');$('#sc').value=cat;
+ const rows=items.filter(i=>i.mem===mem&&(!cat||i.cat===cat)&&(!q||(i.m.title+i.m.fields.map(f=>f.k+f.v).join(' ')).includes(q)));
  $('#list').innerHTML=rows.length?rows.map(cardH).join(''):'<p class="empty">مدرکی در این بخش نیست.<br>با دکمهٔ ＋ اضافه کن.</p>'}
 function rNotes(){const s=[...notes].sort((a,b)=>(a.done-b.done)||((a.due||'9')>(b.due||'9')?1:-1));
  $('#nl').innerHTML=s.length?s.map(n=>`<div class="note-i ${n.done?'done':''} ${n.due&&!n.done&&new Date(n.due)<new Date()?'late':''}"><button data-nd="${n.id}">${n.done?'☑️':'⬜'}</button><button class="t" data-note="${n.id}"><b>${esc(n.title)}</b><small>${n.due?'📅 '+fmt(n.due)+(n.rem>=0?' ⏰':''):'بدون تاریخ'} · ${esc(mname(n.mem))}</small></button></div>`).join(''):'<p class="empty">یادداشتی نیست.<br>با ＋ اضافه کن.</p>'}
 $('#sm').onchange=e=>{mem=e.target.value;rDocs()};$('#sc').onchange=e=>{cat=e.target.value;rDocs()};$('#q').oninput=rDocs;
-$('#nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b){if(b.dataset.v==='docs'&&tab!=='docs'){mem='all';cat=''}go(b.dataset.v)}};
+$('#nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b){if(b.dataset.v==='docs'&&tab!=='docs'){if(!prof.members.some(m=>m.id===mem))mem=prof.members[0]?.id||'me';cat=''}go(b.dataset.v)}};
 async function addMember(){const n=prompt('نام عضو خانواده:');if(n?.trim()){prof.members.push({id:crypto.randomUUID().slice(0,8),name:n.trim()});await saveProf();render()}}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-id],[data-tm],[data-tc],[data-q],[data-note],[data-nd]');if(!t)return;const D=t.dataset;
- if(D.id)openDoc(D.id);else if(D.tm){mem=D.tm;cat='';go('docs')}else if(D.tc){cat=D.tc;mem='all';go('docs')}
+ if(D.id)openDoc(D.id);else if(D.tm){mem=D.tm;cat='';go('docs')}else if(D.tc){cat=D.tc;go('docs')}
  else if(D.note)openNote(notes.find(n=>n.id===D.note));
  else if(D.nd){const n=notes.find(x=>x.id===D.nd);n.done=n.done?0:1;saveNotes().then(render)}
  else if(D.q==='home')go('home');else if(D.q==='add')openForm();else if(D.q==='note')openNote();else if(D.q==='am')addMember()});
@@ -455,19 +489,26 @@ function parseInfo(raw,mode,cf=100){const t=nd(raw),out=[],used=new Set(),add=(k
   const ln=t.match(/(?:surname|given\s*names?|name)\s*[:：\/]?\s*([A-Z][A-Z ]{2,30})/);if(ln)addT('Name',ln[1]);
   let c=0;for(const m of t.matchAll(/(?<![\d\/])(\d{6,16})(?![\d\/])/g)){if(c>=3)break;if(!used.has(m[1])&&![...used].some(u=>u.includes(m[1]))){add('شماره '+(++c),m[1])}}}
  return out}
-/* OCR engine: tesseract.js با چند CDN جایگزین + دادهٔ انگلیسی محلی */
-const CDNS=['https://cdn.jsdelivr.net/npm/','https://unpkg.com/'];let tjsBase=null,tjsP=null;const wk={};
-function loadTjs(){if(window.Tesseract)return Promise.resolve();return tjsP=tjsP||(async()=>{for(const b of CDNS){try{await new Promise((ok,no)=>{const s=document.createElement('script'),t=setTimeout(()=>{s.remove();no()},20000);s.src=b+'tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=()=>{clearTimeout(t);ok()};s.onerror=()=>{clearTimeout(t);s.remove();no()};document.head.append(s)});tjsBase=b;return}catch(e){}}tjsP=null;throw new Error('engine')})()}
+/* OCR engine: Tesseract.js با آینه‌های مستقل برای موتور و داده‌های زبان */
+const CDNS=['https://cdn.jsdelivr.net/npm/','https://unpkg.com/'];
+const OCR_LANG_PATHS=['https://tessdata.projectnaptha.com/4.0.0','https://cdn.jsdelivr.net/gh/tesseract-ocr/tessdata_fast@main'];
+let tjsBase=null,tjsP=null;const wk={};
+function loadTjs(){if(window.Tesseract)return Promise.resolve();return tjsP=tjsP||(async()=>{for(const b of CDNS){try{await new Promise((ok,no)=>{const sc=document.createElement('script'),tm=setTimeout(()=>{sc.remove();no(new Error('script timeout'))},18000);sc.src=b+'tesseract.js@5.1.1/dist/tesseract.min.js';sc.onload=()=>{clearTimeout(tm);ok()};sc.onerror=()=>{clearTimeout(tm);sc.remove();no(new Error('script load'))};document.head.append(sc)});tjsBase=b;return}catch(e){}}tjsP=null;throw new Error('موتور OCR بارگیری نشد؛ اتصال اینترنت یا فیلترشکن را بررسی کن')})()}
 const raceTimeout=(promise,ms,label)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label+' timeout')),ms))]);
-async function getWorker(lang,prog){await raceTimeout(loadTjs(),25000,'engine load');if(wk[lang])return wk[lang];
- const lg=m=>prog&&prog(`🔍 ${m.status==='recognizing text'?'در حال خواندن':'بارگیری داده'} ${Math.round((m.progress||0)*100)}٪`),
-  base={workerPath:tjsBase+'tesseract.js@5.1.1/dist/worker.min.js',logger:lg};if(tjsBase!==CDNS[0])base.corePath=tjsBase+'tesseract.js-core@5';
- const cdnLang={...base,langPath:tjsBase+'@tesseract.js-data/'+lang+'/4.0.0_best_int'};
- const dir=(()=>{const q=location.pathname,d=/\/[^\/]*\.[^\/]*$/.test(q)?q.replace(/[^\/]*$/,''):q.endsWith('/')?q:q+'/';return location.origin+d})(),localOpt={...base,langPath:dir+'tessdata',gzip:false};
- let worker;
- if(lang==='eng'){try{worker=await raceTimeout(Tesseract.createWorker('eng',1,localOpt),30000,'English OCR startup')}catch(e){}}
- if(!worker)worker=await raceTimeout(Tesseract.createWorker(lang,1,cdnLang),(lang==='fas'?18000:30000),lang+' OCR startup');
- wk[lang]=worker;return worker}
+async function getWorker(lang,prog){
+ await raceTimeout(loadTjs(),40000,'engine load');if(wk[lang])return wk[lang];
+ const lg=m=>prog&&prog(`🔍 ${m.status==='recognizing text'?'در حال خواندن':'بارگیری داده'} ${Math.round((m.progress||0)*100)}٪`);
+ const base={workerPath:tjsBase+'tesseract.js@5.1.1/dist/worker.min.js',logger:lg};
+ base.corePath=tjsBase+'tesseract.js-core@5';
+ let last;
+ for(const lp of OCR_LANG_PATHS){
+  try{
+   const w=await raceTimeout(Tesseract.createWorker(lang,1,{...base,langPath:lp,gzip:true}),65000,lang+' language startup');
+   wk[lang]=w;return w
+  }catch(e){last=e}
+ }
+ throw new Error('داده زبان '+lang+' بارگیری نشد: '+String(last?.message||last||'').slice(0,100))
+}
 /* پیش‌پردازش: حذف نور/برق‌زدگی (flat-field) + چند نسخهٔ تصویر */
 function prepCanvases(bm){const k=Math.min(3,1800/Math.max(bm.width,bm.height)),W=Math.round(bm.width*k),H=Math.round(bm.height*k),n=W*H,mkc=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
  const c0=mkc(W,H),x0=c0.getContext('2d',{willReadFrequently:true});x0.imageSmoothingQuality='high';x0.drawImage(bm,0,0,W,H);const a=x0.getImageData(0,0,W,H).data,g=new Float32Array(n);for(let i=0;i<n;i++)g[i]=a[i*4]*.299+a[i*4+1]*.587+a[i*4+2]*.114;
@@ -499,7 +540,7 @@ async function ocrRead(file,mode,prog){
  prog&&prog('🔍 آماده‌سازی و پاک‌سازی نور عکس…');const bm=await createImageBitmap(file);let V;try{V=prepCanvases(bm)}catch(e){const k=Math.min(2,1800/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);V={F:c,Fi:c,C:c,A:c}}
  const plan=mode==='card'?[['eng',V.F,'11'],['eng',V.Fi,'11'],['eng',V.C,'6'],['eng',V.F,'6'],['eng',V.A,'11']]:[['fas',V.F,'6'],['eng',V.F,'6'],['eng',V.A,'6']];
  const texts=[];let okc=0,eng=0,step=0,lastErr=null,fasFail=0;
- for(const[l,cv,psm]of plan){step++;try{prog&&prog(`🔍 خواندن عکس (${step}/${plan.length})…`);const w=await getWorker(l,prog);await w.setParameters({tessedit_pageseg_mode:psm,preserve_interword_spaces:'1'});const r=await raceTimeout(w.recognize(cv),40000,'OCR recognition');okc++;texts.push({t:r.data.text,c:r.data.confidence||0});
+ for(const[l,cv,psm]of plan){step++;try{prog&&prog(`🔍 خواندن عکس (${step}/${plan.length})…`);const w=await getWorker(l,prog);await w.setParameters({tessedit_pageseg_mode:psm,preserve_interword_spaces:'1'});const r=await raceTimeout(w.recognize(cv),65000,'OCR recognition');okc++;texts.push({t:r.data.text,c:r.data.confidence||0});
   if(mode==='card'&&step>=2){const b=bestCard(texts.map(x=>x.t));if(b&&b.valid&&b.n>=2)break}}catch(e){if(e&&e.message==='engine'){eng=1;break}lastErr=e;if(l==='fas')fasFail=1}}
  if(!okc)throw new Error(eng?'engine':'ocr: '+String(lastErr&&(lastErr.message||lastErr)||'').slice(0,90));
  const merged=[],mg=x=>{const j=merged.findIndex(m=>m.k===x.k);if(j<0)merged.push(x);else if(merged[j].bad&&!x.bad)merged[j]=x};
@@ -666,6 +707,8 @@ function openPay(i,m,id){const d=$('#dpay'),t0=todayJ(),old=id?pays(i).find(p=>p
   if(!yy||yy<1300||yy>1500)return toast('سال پرداخت معتبر نیست');
   if(mm<1||mm>12)return toast('ماه پرداخت را بررسی کن');
   if(!amt&&!payFile&&!old?.fid)return toast('مبلغ یا عکس رسید را وارد کن');
+  const dup=pays(i).find(x=>x.id!==(old?.id||'')&&Number(x.y)===yy&&Number(x.m)===mm);
+  if(dup){toast(`⚠️ برای ${JM[mm-1]} ${pd(yy)} قبلاً یک پرداخت («${PT[dup.t]?.[1]||dup.t}») ثبت شده است. برای اصلاح، همان پرداخت قبلی را ویرایش کن.`,6500);return}
   btn.disabled=true;btn.textContent='در حال ذخیره…';
   try{i.files=Array.isArray(i.files)?i.files:[];
    const p={id:old?old.id:crypto.randomUUID().slice(0,8),t:$('#pyt').value,y:yy,m:mm,amt,unit:$('#pyu').value,date:nd($('#pyd').value.trim()),ref:nd($('#pyr').value.trim()),note:$('#pyn').value.trim(),fid:old?old.fid:undefined};
