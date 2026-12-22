@@ -441,7 +441,7 @@ async function migrate(oldK){for(const r of await P(st('items').getAll())){const
 /* email recovery (EmailJS) */
 async function sendCode(){if(!ej)return toast('ارسال خودکار راه‌اندازی نشده؛ کد را از ایمیلی که هنگام ساخت رمز فرستادی بردار');
  if(Date.now()-(ej.last||0)<30000)return toast('چند لحظه صبر کن');
- try{const r=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:ej.s,template_id:ej.t,user_id:ej.k,template_params:{to_email:cfg.email,code:ej.code,app:'مدارک من'}})});if(!r.ok)throw 0;ej.last=Date.now();await mput(ej,'ej');toast('✓ کد به ایمیلت ارسال شد')}catch(e){toast('ارسال ناموفق؛ اینترنت و تنظیمات EmailJS را بررسی کن')}}
+ try{const r=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:ej.s,template_id:ej.t,user_id:ej.k,template_params:{to_email:cfg.email,code:ej.code,app:'مدارک من'}})});if(!r.ok)throw new Error(r.status+' '+((await r.text())||'').slice(0,120));ej.last=Date.now();await mput(ej,'ej');toast('✓ کد به ایمیلت ارسال شد')}catch(e){toast('ارسال ناموفق: '+String(e.message||e).slice(0,140),9000)}}
 /* biometrics (WebAuthn, PRF when available) */
 const PS=te.encode('madarek-prf-v1');
 async function bioAssert(id){const a=await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id}],userVerification:'required',timeout:60000,extensions:{prf:{eval:{first:PS}}}}});return a.getClientExtensionResults().prf?.results?.first}
@@ -480,7 +480,7 @@ function lock(mode,oldK,auto){
     if(oldK!==undefined)await migrate(oldK);await saveCfg();await saveProf();d.hidden=true;showCode(code,start)}
    else if(mode==='unlock'&&cfg.ver!==2){const k=await kdf(pin,cfg.salt);await decK(k,cfg.check);lock('setup',k)}
    else if(mode==='unlock'){M=await impM(await decK(await kdf(pin,cfg.salt),cfg.wrap));d.hidden=true;start()}
-   else{M=await impM(await decK(await kdf($('#rc').value.replace(/\s/g,'').toUpperCase(),cfg.rsalt),cfg.rwrap));await wrapPin(pin);await saveCfg();d.hidden=true;start();toast('رمز جدید ثبت شد ✓')}
+   else{const rawIn=$('#rc').value.toUpperCase().replace(/[^A-Z0-9]/g,''),canon=rawIn.match(/.{1,4}/g)?.join('-')||'';let M2=null;for(const c of [canon,$('#rc').value.replace(/\s/g,'').toUpperCase()]){try{M2=await impM(await decK(await kdf(c,cfg.rsalt),cfg.rwrap));break}catch(_){}}if(!M2)throw new Error('code');M=M2;await wrapPin(pin);await saveCfg();d.hidden=true;start();toast('رمز جدید ثبت شد ✓')}
   }catch(e){M=null;err(mode==='recover'?'کد بازیابی اشتباه است':'رمز اشتباه است')}};
  if(auto&&mode==='unlock'&&bio&&window.PublicKeyCredential)setTimeout(()=>$('#lbio').click(),500)}
 async function boot(){db=await open();
