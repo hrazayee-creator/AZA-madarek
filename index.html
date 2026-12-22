@@ -478,6 +478,7 @@ function lock(mode,oldK,auto){
    if(mode==='setup'){const em=$('#em').value.trim();if(!/^\S+@\S+\.\S+$/.test(em))return err('ایمیل معتبر وارد کن');
     M=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']);cfg={ver:2,email:em};await wrapPin(pin);const code=await newCode();
     if(oldK!==undefined)await migrate(oldK);await saveCfg();await saveProf();d.hidden=true;showCode(code,start)}
+   else if(mode==='unlock'&&cfg.ver!==2){const k=await kdf(pin,cfg.salt);await decK(k,cfg.check);lock('setup',k)}
    else if(mode==='unlock'){M=await impM(await decK(await kdf(pin,cfg.salt),cfg.wrap));d.hidden=true;start()}
    else{M=await impM(await decK(await kdf($('#rc').value.replace(/\s/g,'').toUpperCase(),cfg.rsalt),cfg.rwrap));await wrapPin(pin);await saveCfg();d.hidden=true;start();toast('رمز جدید ثبت شد ✓')}
   }catch(e){M=null;err(mode==='recover'?'کد بازیابی اشتباه است':'رمز اشتباه است')}};
@@ -485,9 +486,7 @@ function lock(mode,oldK,auto){
 async function boot(){db=await open();
  if(LICENSE_URL){const lic=await mget('lic').catch(()=>null);if(!lic?.ok){await gate();}}
  cfg=await mget('cfg');ej=await mget('ej')||null;bio=await mget('bio')||null;if(bio&&!bio.prf){bio=null;await P(st('meta','readwrite').delete('bio'))}adm=await mget('adm')||null;dirH=await mget('dir').catch(()=>null);setManifest();
- if(!cfg)return lock('setup');if(cfg.ver===2)return lock('unlock',undefined,1);if(cfg.nolock)return lock('setup',null);
- $('#lt').textContent='ورود';$('#ln').textContent='رمز فعلی را وارد کن؛ برنامه به نسخهٔ جدید ارتقا می‌یابد.';['#rc','#em','#fg','#lbk','#lbio','#lsend'].forEach(i=>$(i).hidden=1);
- $('#lgo').onclick=async()=>{try{const pin=toLatinDigits($('#pin').value).replace(/[^0-9]/g,'');const k=await kdf(pin,cfg.salt);await decK(k,cfg.check);lock('setup',k)}catch(e){$('#le').textContent='رمز اشتباه است'}}}
+ if(!cfg)return lock('setup');if(cfg.ver===2)return lock('unlock',undefined,1);if(cfg.nolock)return lock('setup',null);return lock('unlock',undefined,0)}
 function gate(){return new Promise(res=>{const d=$('#lc');d.innerHTML=`<img src="icon-192.png" style="width:72px;height:72px;border-radius:18px;margin:0 auto 4px"><h2 style="margin:0">فعال‌سازی برنامه</h2><p class="note">برای استفاده، کد فعال‌سازی را از پشتیبانی (09372301428) بگیر و اینجا وارد کن.</p><input id="lcc" dir="ltr" placeholder="کد فعال‌سازی" autocomplete="off"><p id="lce"></p><button class="pri" id="lcg">فعال‌سازی</button><div class="acts" style="grid-template-columns:1fr 1fr"><a class="btn" style="color:#fff;border-color:#ffffff44" href="tel:09372301428">📞 تماس</a><a class="btn" style="color:#fff;border-color:#ffffff44" href="https://wa.me/989372301428" target="_blank" rel="noopener">واتساپ</a></div>`;
  $('#lc').hidden=false;
  $('#lcg').onclick=async()=>{const c=$('#lcc').value.trim();if(!c)return;$('#lcg').disabled=true;$('#lce').textContent='';
