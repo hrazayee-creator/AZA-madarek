@@ -342,6 +342,13 @@ dialog::backdrop{background:#0c2a4466!important}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+/* ===== v28.1 — keypad: left-to-right, fixed bottom row ===== */
+#ls #numpad{direction:ltr!important}
+#ls #numpad button[data-num="0"]{grid-column:2!important;grid-row:4!important}
+#ls #numpad #lbio{grid-column:1!important;grid-row:4!important}
+#ls #numpad button[data-num="back"]{grid-column:3!important;grid-row:4!important}
+#ls #numpad #lbio[hidden]{display:none!important}
+
 </style></head><body>
 
 <div id="lc" class="lk" style="position:fixed;inset:0;z-index:110;margin:auto;height:fit-content;display:flex;background:linear-gradient(160deg,#04262b,#0a5c5a 55%,#0e9f8e)" hidden></div>
